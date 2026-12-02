@@ -311,6 +311,42 @@ test("RTL and reduced motion keep the hotkeys panel accessible", async ({
   await expectNoSeriousAxeFindings(page);
 });
 
+// Issue #4: "Press" on the dictation key alone never started hands-free, so
+// the row no longer offers the choice; it names what the keys do.
+test("hands-free names its activation and offers no choice", async ({
+  page,
+  ipc,
+}) => {
+  await openHotkeys(page, ipc, {
+    hands_free: [{ chord: "fn", activation: "press" }],
+  });
+  const first = page.getByTestId("wb-hotkey-hands_free-0-activation");
+  await expect(first).toHaveText("Double-tap");
+  await expect(first).toHaveJSProperty("tagName", "SPAN");
+  await expect(
+    page.getByTestId("wb-hotkey-action-hands_free"),
+  ).not.toContainText("Press");
+  await expect(
+    page.getByTestId("wb-hotkey-action-hands_free").getByRole("combobox"),
+  ).toHaveCount(0);
+});
+
+test("hands-free keeps the Space shortcut as a press", async ({
+  page,
+  ipc,
+}) => {
+  await openHotkeys(page, ipc);
+  await expect(
+    page.getByTestId("wb-hotkey-hands_free-0-activation"),
+  ).toHaveText("Double-tap");
+  await expect(
+    page.getByTestId("wb-hotkey-hands_free-1-activation"),
+  ).toHaveText("Press");
+  await expect(page.getByTestId("wb-hotkey-hands_free-1-chord")).toHaveText(
+    "fn Space",
+  );
+});
+
 // Audit OT2: the panel says what each action really takes; dictation and
 // cancel run on the keys the engine uses, so their "+" stops at that.
 test("each action offers only as many shortcuts as it takes", async ({
