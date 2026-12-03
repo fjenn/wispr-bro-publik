@@ -71,8 +71,10 @@ what publik's Rust module does, with the same requests, files and words:
   instead of the Hub (`publik/rust/src/gate.rs`, page `publik/app/`) checks the computer's
   publik key (setting one up with `POST /api/v1/installs` the first time) and
   the account behind it (`GET /api/v1/wallet`). Until the person has signed
-  in, it offers "Sign in with publik", which opens publik in the browser, and
-  looks every 3 seconds for 10 minutes. The Hub, the dictation pipeline and
+  in, it offers "Sign in with publik", which opens publik's `embed_url` in a
+  small window over the app (a web view with a store that keeps nothing and no
+  new windows; publik's `sign_in_window`), so no browser opens. The window
+  closes itself at `/embed/done` and the gate reads `GET /wallet` again. The Hub, the dictation pipeline and
   everything else in `fork::on_ready` wait for it; closing the window quits
   the app. Like publik's module, there is no offline way past it. The key is
   kept in publik's folder (`~/Library/Application Support/publik/apps/wispr-bro.json`, mode 0600).

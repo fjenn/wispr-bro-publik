@@ -412,6 +412,10 @@ pub fn provision(env: &Env) -> Result<String, String> {
                     reply.body.get("claim_url").cloned().unwrap_or(Value::Null),
                 );
                 cred.insert(
+                    "embed_url".into(),
+                    reply.body.get("embed_url").cloned().unwrap_or(Value::Null),
+                );
+                cred.insert(
                     "choice".into(),
                     prior_cred.get("choice").cloned().unwrap_or(Value::Null),
                 );
