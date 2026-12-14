@@ -40,3 +40,5 @@ The macOS release path is `scripts/wb-release/macos.sh`; architecture and accept
 ## License
 
 GPL-3.0-or-later. Wispr Bro is a fork of [Handy](https://github.com/cjpais/Handy); see `LICENSE` and `THIRD-PARTY-NOTICES.md`.
+
+Wispr Bro is one of the free, open-source apps on [opena.tech](https://opena.tech/wispr-bro).
